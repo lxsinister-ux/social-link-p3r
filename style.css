@@ -1,0 +1,650 @@
+/* =========================
+   RESET & FONT
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eaf7ff 0%, #97cfff 45%, #1f5fa8 100%);
+    color: #0a1a2b;
+    padding: 30px 20px;
+    overflow-x: hidden;
+}
+
+#app {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    padding-bottom: 40px;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(30, 144, 255, 0.2);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(12, 43, 84, 0.25);
+}
+
+#date {
+    font-size: 0.85rem;
+    color: #1a4a6a;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   TOMBOL VELVET ROOM
+========================= */
+.velvet-btn {
+    background: rgba(80, 60, 120, 0.3);
+    border: 1px solid rgba(180, 140, 255, 0.3);
+    border-radius: 30px;
+    padding: 6px 18px;
+    color: #c8b0ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 20px rgba(100, 80, 255, 0.1);
+}
+
+.velvet-btn:hover {
+    background: rgba(80, 60, 120, 0.5);
+    border-color: rgba(180, 140, 255, 0.6);
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(100, 80, 255, 0.25);
+}
+
+/* =========================
+   CONTROL PANEL (RESET)
+========================= */
+.control-panel {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 34px;
+}
+
+.reset-card {
+    width: 100%;
+    max-width: 760px;
+    padding: 20px 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(30, 144, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(8px);
+}
+
+.reset-btn {
+    background: rgba(255, 80, 80, 0.08);
+    border: 1px solid rgba(255, 80, 80, 0.15);
+    border-radius: 999px;
+    padding: 10px 24px;
+    color: #c0392b;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-size: 0.85rem;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 80, 80, 0.15);
+    transform: translateY(-2px);
+}
+
+.reset-help {
+    color: #2a4a6a;
+    font-size: 0.75rem;
+    margin-top: 8px;
+    opacity: 0.7;
+}
+
+/* =========================
+   CHARACTER GRID
+========================= */
+#character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    padding: 18px 14px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(30, 144, 255, 0.4);
+    box-shadow: 0 8px 30px rgba(30, 144, 255, 0.15);
+}
+
+.card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #d4eaff;
+    margin-bottom: 10px;
+    border: 2px solid rgba(30, 144, 255, 0.2);
+}
+
+.card .name {
+    color: #0a1a2b;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.card .arcana {
+    font-size: 0.7rem;
+    color: #1a4a6a;
+    letter-spacing: 1px;
+    margin: 4px 0 8px;
+}
+
+.card .rank-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 12px;
+    background: rgba(30, 144, 255, 0.12);
+    font-size: 0.75rem;
+    color: #0a2a4a;
+    border: 1px solid rgba(30, 144, 255, 0.15);
+}
+
+/* =========================
+   DETAIL PANEL
+========================= */
+#detail-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 90vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(30, 144, 255, 0.15);
+    padding: 30px 25px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 100;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.05);
+}
+
+#detail-panel.open {
+    transform: translateX(0);
+}
+
+#close-detail {
+    background: none;
+    border: none;
+    color: #1a4a6a;
+    font-size: 1.5rem;
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#close-detail:hover {
+    color: #c0392b;
+    transform: rotate(90deg);
+}
+
+#detail-content {
+    margin-top: 30px;
+}
+
+#detail-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: #0a1a2b;
+    margin-bottom: 4px;
+}
+
+#detail-arcana {
+    font-size: 0.8rem;
+    color: #1a4a6a;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* ===== BUBBLE TEXT ===== */
+#detail-bubble {
+    background: rgba(30, 144, 255, 0.06);
+    border: 1px solid rgba(30, 144, 255, 0.15);
+    border-radius: 24px 24px 24px 4px;
+    padding: 18px 24px;
+    margin: 16px 0 24px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+#detail-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 20px;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    border-right: 1px solid rgba(30, 144, 255, 0.15);
+    border-bottom: 1px solid rgba(30, 144, 255, 0.15);
+    border-radius: 0 0 4px 0;
+    transform: rotate(45deg);
+}
+
+#detail-dialogue {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #0a1a2b;
+    font-style: italic;
+}
+
+/* ===== RANK BAR ===== */
+#detail-rank {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #1a4a6a;
+    margin: 16px 0 8px;
+}
+
+.bar-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#rank-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1e90ff, #4a9eff);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+/* =========================
+   ACTION GRID
+========================= */
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+
+.action-btn {
+    padding: 12px 8px;
+    background: rgba(30, 144, 255, 0.04);
+    border: 1px solid rgba(30, 144, 255, 0.12);
+    border-radius: 12px;
+    color: #0a2a4a;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.action-btn:hover {
+    background: rgba(30, 144, 255, 0.12);
+    border-color: rgba(30, 144, 255, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(30, 144, 255, 0.1);
+}
+
+.action-btn:active {
+    transform: scale(0.94);
+}
+
+/* =========================
+   MESSAGE
+========================= */
+#hangout-message {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: #1a4a6a;
+    text-align: center;
+    border-top: 1px solid rgba(30, 144, 255, 0.06);
+    padding-top: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 640px) {
+    #velvet-overlay {
+        padding: 16px 12px;
+        justify-content: flex-start;
+    }
+
+    .velvet-content {
+        padding: 10px 8px 50px;
+    }
+
+    .velvet-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .velvet-card {
+        padding: 12px 10px;
+    }
+
+    .velvet-card .rank {
+        font-size: 1.4rem;
+    }
+}
+
+/* =========================
+   WAVE OVERLAY (CSS)
+========================= */
+.wave-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.wave-overlay::before,
+.wave-overlay::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 120%;
+    height: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 60% 60% 30% 30% / 40% 40% 20% 20%;
+    animation: waveMove 14s ease-in-out infinite alternate;
+    filter: blur(20px);
+}
+
+.wave-overlay::after {
+    background: rgba(200, 230, 255, 0.2);
+    border-radius: 30% 70% 20% 80% / 50% 40% 60% 50%;
+    animation: waveMove 18s ease-in-out infinite alternate-reverse;
+    filter: blur(30px);
+}
+
+@keyframes waveMove {
+    0% {
+        transform: translateX(0) scaleY(1) rotate(0deg);
+    }
+    100% {
+        transform: translateX(80px) scaleY(1.4) rotate(4deg);
+    }
+}
+
+/* =========================
+   MUSIC PLAYER BUTTON
+========================= */
+.music-player {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999;
+}
+
+.music-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(10, 26, 43, 0.8);
+    backdrop-filter: blur(8px);
+    color: #b0d4ff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    border-color: rgba(30, 144, 255, 0.4);
+    box-shadow: 0 0 20px rgba(30, 144, 255, 0.15);
+}
+
+.music-btn:active {
+    transform: scale(0.9);
+}
+
+/* =========================
+   FLOATING BUBBLE CHAT
+========================= */
+#floating-bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px 24px 24px 4px;
+    padding: 12px 20px;
+    color: #b0d4ff;
+    font-size: 0.85rem;
+    font-weight: 400;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
+    opacity: 0;
+    animation: floatUp 12s infinite ease-in-out;
+}
+
+.floating-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 16px;
+    width: 16px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0 0 4px 0;
+    transform: rotate(45deg);
+    backdrop-filter: blur(6px);
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+    15% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    85% {
+        opacity: 1;
+        transform: translateY(-80px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(0.9);
+    }
+}
+
+/* =========================
+   VELVET ROOM OVERLAY
+========================= */
+#velvet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: radial-gradient(ellipse at center, #0a0a1a 0%, #1a0a2a 40%, #0a0a1a 100%);
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start; /* ← biar konten mulai dari atas */
+    align-items: center;
+    padding: 30px 20px;
+    overflow-y: auto; /* ← INI YANG BIKIN BISA SCROLL! */
+    overflow-x: hidden;
+}
+
+.velvet-content {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    padding: 20px 10px 60px; /* ← tambahan padding bawah biar gak kepotong */
+}
+
+.close-velvet {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 2rem;
+    color: #9a8abf;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.close-velvet:hover {
+    color: #d4c0ff;
+    transform: rotate(90deg);
+}
+
+.velvet-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    color: #d4c0ff;
+    text-shadow: 0 0 60px rgba(150, 100, 255, 0.3);
+    margin-bottom: 10px;
+    letter-spacing: 6px;
+}
+
+.velvet-sub {
+    color: #9a8abf;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(150, 100, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.velvet-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.velvet-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(150, 100, 255, 0.15);
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    transition: 0.3s;
+}
+
+.velvet-card:hover {
+    border-color: rgba(150, 100, 255, 0.4);
+    transform: translateY(-4px);
+}
+
+.velvet-card .name {
+    font-size: 0.9rem;
+    color: #d4c0ff;
+    font-weight: 600;
+}
+
+.velvet-card .rank {
+    font-size: 1.8rem;
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    margin: 4px 0;
+}
+
+.velvet-card .arcana {
+    font-size: 0.65rem;
+    color: #9a8abf;
+    letter-spacing: 2px;
+}
+
+.velvet-card.elizabeth {
+    border-color: rgba(200, 180, 255, 0.3);
+    background: rgba(200, 180, 255, 0.05);
+}
+
+.velvet-message {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #b8a8d8;
+    font-style: italic;
+    border-top: 1px solid rgba(150, 100, 255, 0.1);
+    padding-top: 30px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* =========================
+   ANIMASI PULSE (untuk Velvet Button)
+========================= */
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 10px rgba(100, 80, 255, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(100, 80, 255, 0.3);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(100, 80, 255, 0.1);
+    }
+}

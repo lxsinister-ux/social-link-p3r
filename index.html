@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Link · P3R</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+    
+    <iframe src="audio.html" style="display:none;" allow="autoplay"></iframe>
+    <div class="wave-overlay"></div>
+
+    <div id="app">
+        <header>
+            <h1>🌀 SOCIAL LINK</h1>
+            <button id="btn-velvet" class="velvet-btn" style="display:none;">
+                🌀 VELVET ROOM
+            </button>
+            <span id="date">APRIL 20XX</span>
+        </header>
+
+        <div id="floating-bubbles"></div>
+        <section id="character-grid"></section>
+
+        <aside id="detail-panel" class="hidden">
+            <button id="close-detail">✕</button>
+            <div id="detail-content">
+                <h2 id="detail-name">YUKARI TAKEBA</h2>
+                <p id="detail-arcana">ARCANA: LOVERS</p>
+                <div id="detail-bubble">
+                    <p id="detail-dialogue">"I'm not as strong as you think..."</p>
+                </div>
+                <div class="action-grid">
+                    <button class="action-btn" data-action="hangout">💬 Hangout</button>
+                    <button class="action-btn" data-action="gift">🎁 Gift</button>
+                    <button class="action-btn" data-action="chat">💭 Chat</button>
+                    <button class="action-btn" data-action="train">⚔️ Train</button>
+                </div>
+                <div id="detail-rank">
+                    <span>RANK</span>
+                    <span id="rank-number">1</span>
+                </div>
+                <div class="bar-track">
+                    <div id="rank-fill" style="width:0%"></div>
+                </div>
+                <p id="hangout-message" class="hidden"></p>
+            </div>
+        </aside>
+
+        <!-- ===== VELVET ROOM OVERLAY (PAGE BARU) ===== -->
+        <div id="velvet-overlay">
+            <div class="velvet-content">
+                <button id="close-velvet" class="close-velvet">✕</button>
+                <h1 class="velvet-title">🌀 VELVET ROOM</h1>
+                <p class="velvet-sub">— The Place of Beginnings —</p>
+                <div id="velvet-stats"></div>      <!-- 🔥 ID, bukan class -->
+                <p id="velvet-message"></p>        <!-- 🔥 ID, bukan class -->
+            </div>
+        </div>
+
+        <div class="music-player">
+            <button id="btn-music" class="music-btn" aria-label="Toggle music">🔇</button>
+        </div>
+
+        <div class="control-panel">
+            <div class="reset-card">
+                <button id="btn-reset-data" class="reset-btn">🗑️ RESET ALL SOCIAL LINK DATA</button>
+                <p class="reset-help">This will permanently delete all saved progress.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
